@@ -4,6 +4,7 @@ import Link from 'next/link';
 const pages = [
   ['Про конкурс', '/about'],
   ['Номінації', '/nominations'],
+  ['Рецепти', '/recipes'],
   ['Журі', '/jury'],
   ['Спонсори', '/sponsors'],
 ] as const;

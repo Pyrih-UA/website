@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'Сертифікати | Мій пиріг незалежності' };
+export const metadata: Metadata = { title: 'Спонсори | Мій пиріг незалежності' };
 
 export default function CertificatesPage() {
   return (

@@ -70,7 +70,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <Link href="/winners">Переможці і фіналісти</Link>
+          <Link className="home-section-link" href="/winners">Переможці і фіналісти</Link>
         </div>
       </section>
 
@@ -78,7 +78,7 @@ export default function Home() {
         <div>
           <h2 id="details-title">Участь у конкурсі</h2>
           <p>Офіційну дату конкурсу та контакти організаторів буде оголошено пізніше.</p>
-          <p><a href="https://forms.gle/mpTXEqdNj69JuRMW9">Подати заявку</a></p>
+          <p><a className="home-section-link" href="https://forms.gle/mpTXEqdNj69JuRMW9">Подати заявку</a></p>
         </div>
         <Countdown />
       </section>
