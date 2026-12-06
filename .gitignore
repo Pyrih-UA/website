@@ -1,6 +1,7 @@
 .next/
 node_modules/
 out/
+.cloudflare/
 .env*
 !.env.example
 .DS_Store

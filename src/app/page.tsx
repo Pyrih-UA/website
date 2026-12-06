@@ -19,7 +19,10 @@ export default function Home() {
         <div className="feature-width">
           <p className="field-label">Українська гастрономічна ініціатива</p>
           <h1 id="competition-title">Всеукраїнський конкурс смаків та історій</h1>
-          <a className="button" href="https://forms.gle/mpTXEqdNj69JuRMW9">Подати заявку</a>
+          <a className="button" href="https://forms.gle/mpTXEqdNj69JuRMW9">
+            Поділитися Рецептом
+            <span className="application-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
 
@@ -78,7 +81,7 @@ export default function Home() {
         <div>
           <h2 id="details-title">Участь у конкурсі</h2>
           <p>Офіційну дату конкурсу та контакти організаторів буде оголошено пізніше.</p>
-          <p><a className="home-section-link" href="https://forms.gle/mpTXEqdNj69JuRMW9">Подати заявку</a></p>
+          <p><a className="home-section-link" href="https://forms.gle/mpTXEqdNj69JuRMW9">Поділитися Рецептом</a></p>
         </div>
         <Countdown />
       </section>

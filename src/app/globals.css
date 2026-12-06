@@ -237,14 +237,31 @@ nav a {
   background: var(--paper);
 }
 
-.field-hero .button:focus-visible {
-  outline-color: #fff;
-}
-
 .field-hero .button {
   position: relative;
   z-index: 2;
+  min-height: 48px;
+  padding-inline: 1.4rem;
+  gap: .85rem;
+  background: var(--gold);
+  border-color: #6c4a03;
+  border-radius: 9px;
   font-size: var(--hero-ui-font-size);
+  white-space: nowrap;
+}
+
+.field-hero .button:hover {
+  background: #ffd36b;
+}
+
+.field-hero .button:focus-visible {
+  outline-color: #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px #142f49;
+}
+
+.application-arrow {
+  font: 1.35rem / 1 Arial, sans-serif;
 }
 
 /* Place wheat above the headline and below the application link. */
