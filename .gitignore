@@ -1,7 +1,13 @@
 .next/
 node_modules/
 out/
+.cloudflare/
 .env*
 !.env.example
 .DS_Store
 *.tsbuildinfo
+files/
+.agents/
+.aws/
+.codex/
+review/*

@@ -1,22 +1,35 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
-const links = [
-  ['Головна', '/'],
-  ['Про нас', '/about'],
-  ['Переможці і фіналісти', '/winners'],
-  ['Партнери', '/partners'],
+const pages = [
+  ['Про конкурс', '/about'],
+  ['Номінації', '/nominations'],
   ['Рецепти', '/recipes'],
-  ['Контакти', '/#contact'],
+  ['Журі', '/jury'],
+  ['Спонсори', '/sponsors'],
 ] as const;
 
 export function Header() {
   return (
-    <header className="site-header">
-      <Link href="/">Національний конкурс пирогів</Link>
-      <nav aria-label="Головна навігація">
-        <ul>{links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
-      </nav>
-      <a href="https://forms.gle/mpTXEqdNj69JuRMW9">Подати заявку</a>
-    </header>
+    <div className="header-band">
+      <header className="site-header">
+        <Link href="/" className="site-logo">
+          <Image
+            src="/images/competition/logo.svg"
+            alt="Мій пиріг незалежності"
+            width={192}
+            height={62}
+            unoptimized
+          />
+        </Link>
+        <nav aria-label="Головна навігація">
+          <ul>
+            {pages.map(([label, href]) => (
+              <li key={href}><Link href={href}>{label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+    </div>
   );
 }

@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cloudflare": "CLOUDFLARE_STATIC_EXPORT=1 next build",
+    "deploy:cloudflare": "npm run build:cloudflare && cf deploy ./out",
     "start": "next start",
     "lint": "eslint ."
   },

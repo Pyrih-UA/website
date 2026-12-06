@@ -4,8 +4,8 @@ import { Footer } from '@/components/layout/Footer';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Національний конкурс пирогів',
-  description: 'Національний конкурс пирогів.',
+  title: 'Мій пиріг незалежності — Всеукраїнський конкурс смаків та історій',
+  description: 'Українська гастрономічна ініціатива, присвячена пирогам і регіональним кулінарним традиціям.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
