@@ -208,10 +208,13 @@ nav a {
 
 .field-hero h1 {
   text-transform: uppercase;
-  overflow-wrap: anywhere;
-  font-size: clamp(2rem, 4.12vw, 5rem);
+  font-size: clamp(2rem, 3.3vw, 4rem);
   line-height: 1.03;
   text-shadow: 0 1px 5px #163c55b3;
+}
+
+.hero-title-name {
+  white-space: nowrap;
 }
 
 .field-label {
@@ -241,13 +244,13 @@ nav a {
   position: relative;
   z-index: 2;
   min-height: 48px;
+  max-width: 100%;
   padding-inline: 1.4rem;
   gap: .85rem;
   background: var(--gold);
   border-color: #6c4a03;
   border-radius: 9px;
   font-size: var(--hero-ui-font-size);
-  white-space: nowrap;
 }
 
 .field-hero .button:hover {
@@ -638,6 +641,7 @@ nav a {
 
   .field-label {
     color: #fff;
+    font-size: 1.0625rem;
   }
 
   .competition-intro {

@@ -18,7 +18,10 @@ export default function Home() {
         <div className="field-sky-light" aria-hidden="true" />
         <div className="feature-width">
           <p className="field-label">Українська гастрономічна ініціатива</p>
-          <h1 id="competition-title">Всеукраїнський конкурс смаків та історій</h1>
+          <h1 id="competition-title">
+            Національний конкурс рецептів пирогів<br />
+            <span className="hero-title-name">«Мій пиріг Незалежності»</span>
+          </h1>
           <a className="button" href="https://forms.gle/mpTXEqdNj69JuRMW9">
             Поділитися Рецептом
             <span className="application-arrow" aria-hidden="true">→</span>
