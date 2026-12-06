@@ -1,42 +1,87 @@
+import Image from 'next/image';
+import { JuryPlaceholder } from '@/components/home/JuryPlaceholder';
 import Link from 'next/link';
 import { Countdown } from '@/components/home/Countdown';
 
+import { competitionIntro, competitionTradition, nominations } from '@/content/competition';
+
+const sampleWinners = [
+  { nomination: 'Мій пиріг', pie: 'Вишневий пиріг' },
+  { nomination: 'Пиріг від молоді', pie: 'Яблучний пиріг' },
+  { nomination: 'Пиріг від спільноти', pie: 'Пиріг із гарбузом' },
+];
+
 export default function Home() {
   return (
-    <>
-      <div className="hero">
-        <div>
-          <h1>Національний конкурс пирогів</h1>
-          <p className="hero-intro">Культурно-гастрономічна ініціатива, присвячена регіональним кулінарним традиціям України.</p>
+    <div className="competition-home">
+      <section className="field-hero" aria-labelledby="competition-title">
+        <div className="field-sky-light" aria-hidden="true" />
+        <div className="feature-width">
+          <p className="field-label">Українська гастрономічна ініціатива</p>
+          <h1 id="competition-title">Всеукраїнський конкурс смаків та історій</h1>
           <a className="button" href="https://forms.gle/mpTXEqdNj69JuRMW9">Подати заявку</a>
         </div>
-        <div><Countdown /><p className="hero-note">Офіційну дату конкурсу буде оголошено пізніше.</p></div>
-      </div>
+      </section>
 
-      <section className="intro-section" aria-labelledby="tradition-title">
-        <p className="eyebrow">Про традицію</p>
-        <div><h2 id="tradition-title">Пиріг незалежності</h2><p>Пиріг об’єднує різні смаки, рецепти й традиції українських регіонів.</p><Link href="/about">Більше про нас</Link></div>
-      </section>
-      <section className="content-section" aria-labelledby="competition-title">
-        <div className="section-heading"><p className="eyebrow">Участь</p><h2 id="competition-title">Про конкурс</h2></div>
-        <div className="section-content">
-          <div><h3>Номінації</h3><p>Перелік номінацій буде додано пізніше.</p></div>
-          <div><h3>Механіка відбору</h3><p>Правила та етапи відбору буде додано пізніше.</p></div>
-          <div><h3>Часті питання</h3><p>Відповіді на поширені запитання буде додано пізніше.</p></div>
+      <section id="competition" className="competition-intro" aria-labelledby="about-title">
+        <Image className="pie-mark" src="/images/competition/pie-mark.webp" alt="" width={80} height={80} />
+        <div className="feature-width intro-columns">
+          <div className="intro-copy">
+            <h2 id="about-title">Про конкурс</h2>
+            <p>{competitionIntro}</p>
+          </div>
+          <p className="intro-tradition">{competitionTradition}</p>
+          <Image
+            className="pie-photo"
+            src="/images/competition/pie.webp"
+            alt="Пиріг із защипаними краями на столі поруч із качалкою"
+            width={891}
+            height={594}
+            sizes="(max-width: 650px) calc(100vw - 2 * clamp(1.25rem, 5vw, 3rem)), (max-width: 820px) 51vw, 414px"
+          />
         </div>
       </section>
-      <section className="content-section" aria-labelledby="people-title">
-        <div className="section-heading"><p className="eyebrow">Люди конкурсу</p><h2 id="people-title">Журі та партнери</h2></div>
-        <div className="section-content">
-          <div><h3>Журі</h3><p>Інформацію про членів журі буде додано пізніше.</p></div>
-          <div><h3>Партнери</h3><p>Інформацію про партнерів буде додано пізніше.</p><Link href="/partners">Усі партнери</Link></div>
+
+      <section id="nominations" className="nomination-band" aria-labelledby="nominations-title">
+        <div className="feature-width">
+          <h2 id="nominations-title">Номінації</h2>
+          <ul className="nomination-list">
+            {nominations.map((name) => <li key={name}>{name}</li>)}
+          </ul>
         </div>
       </section>
-      <section className="content-section" aria-labelledby="media-title">
-        <div className="section-heading"><p className="eyebrow">Новини</p><h2 id="media-title">Медіа</h2></div>
-        <div className="section-content"><p>Матеріали про конкурс буде додано пізніше.</p></div>
+
+      <section id="jury" className="jury-band" aria-labelledby="jury-title">
+        <div className="feature-width">
+          <h2 id="jury-title">Журі</h2>
+          <JuryPlaceholder />
+        </div>
       </section>
-      <section id="contact" className="contact-section"><p className="eyebrow">Зв’язок</p><h2>Контакти</h2><p>Контактну інформацію організаторів буде додано пізніше.</p></section>
-    </>
+
+      <section id="winners" className="winners-band" aria-labelledby="winners-title">
+        <div className="feature-width">
+          <h2 id="winners-title">Переможці</h2>
+          <p>Демонстраційні картки.</p>
+          <ul className="winners-preview">
+            {sampleWinners.map(({ nomination, pie }) => (
+              <li key={nomination}>
+                <p>{nomination}</p>
+                <h3>{pie}</h3>
+              </li>
+            ))}
+          </ul>
+          <Link href="/winners">Переможці і фіналісти</Link>
+        </div>
+      </section>
+
+      <section id="contact" className="feature-width competition-details" aria-labelledby="details-title">
+        <div>
+          <h2 id="details-title">Участь у конкурсі</h2>
+          <p>Офіційну дату конкурсу та контакти організаторів буде оголошено пізніше.</p>
+          <p><a href="https://forms.gle/mpTXEqdNj69JuRMW9">Подати заявку</a></p>
+        </div>
+        <Countdown />
+      </section>
+    </div>
   );
 }

@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import { Analytics } from '@vercel/analytics/next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Національний конкурс пирогів',
-  description: 'Національний конкурс пирогів.',
+  title: 'Мій пиріг незалежності — Всеукраїнський конкурс смаків та історій',
+  description: 'Українська гастрономічна ініціатива, присвячена пирогам і регіональним кулінарним традиціям.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -16,7 +15,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main>{children}</main>
         <Footer />
-        <Analytics />
       </body>
     </html>
   );

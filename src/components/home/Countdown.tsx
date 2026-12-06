@@ -27,7 +27,7 @@ export function Countdown() {
 
   return (
     <div className="countdown">
-      <p>Орієнтовний відлік до конкурсу</p>
+      <p>Демонстраційний відлік</p>
       <div className="countdown-values" aria-label={time ? `${time[0]} днів, ${time[1]} годин, ${time[2]} хвилин, ${time[3]} секунд` : 'Завантаження відліку'}>
         {['днів', 'годин', 'хвилин', 'секунд'].map((label, index) => (
           <span key={label} aria-hidden="true"><strong>{time ? String(time[index]).padStart(2, '0') : '—'}</strong> {label}</span>
