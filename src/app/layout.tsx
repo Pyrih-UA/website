@@ -4,7 +4,7 @@ import { Footer } from '@/components/layout/Footer';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Мій пиріг незалежності — Всеукраїнський конкурс смаків та історій',
+  title: 'Всеукраїнський конкурс «Мій пиріг незалежності»',
   description: 'Українська гастрономічна ініціатива, присвячена пирогам і регіональним кулінарним традиціям.',
 };
 

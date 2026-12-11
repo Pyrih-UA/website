@@ -1,9 +1,19 @@
+import type { Metadata } from 'next';
+import { WinnersSection } from '@/components/competition/WinnersSection';
+
+export const metadata: Metadata = {
+  title: 'Переможці | Мій пиріг незалежності',
+  description: 'Переможці та фіналісти сезону конкурсу «Мій пиріг незалежності».',
+};
+
 export default function Winners() {
   return (
     <>
-      <h1>Переможці і фіналісти</h1>
-      <section><h2>Переможці</h2><p>Тут буде інформація про переможців конкурсу.</p></section>
-      <section><h2>Фіналісти від партнерів</h2><p>Тут буде інформація про фіналістів від партнерів.</p></section>
+      <WinnersSection page />
+      <section className="page-section" aria-labelledby="finalists-title">
+        <h2 id="finalists-title">Фіналісти від партнерів</h2>
+        <p>Оголосимо фіналістів після відбору.</p>
+      </section>
     </>
   );
 }

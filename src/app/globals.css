@@ -14,7 +14,8 @@
 
 /* Colors and layout dimensions */
 :root {
-  --sky: #6ebbe2;
+  --sky: #6bbdeb;
+  --sky-tint: #e9f6fc;
   --gold: #ffc238;
   --ink: #171518;
   --paper: #fcfcfc;
@@ -38,6 +39,7 @@ body {
   color: var(--ink);
   font-family: e-Ukraine, Arial, sans-serif;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -75,17 +77,28 @@ p {
   max-width: 62ch;
 }
 
-body:not(:has(.competition-home)) {
+/* Standard page layout is the default. The homepage opts out in the
+   @supports block below: keeping :has() inside @supports means browsers
+   without :has() still get a working layout on every page. */
+body {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
 }
 
-main:not(:has(.competition-home)) {
+main {
   flex-grow: 1;
   width: min(var(--frame-width), calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
   padding-block: 3rem;
+}
+
+@supports selector(:has(*)) {
+  main:has(.competition-home) {
+    width: auto;
+    margin-inline: 0;
+    padding-block: 0;
+  }
 }
 
 /* Header, navigation, and footer */
@@ -93,22 +106,6 @@ main:not(:has(.competition-home)) {
   background: var(--sky);
 }
 
-/* On the homepage the header shares a grid cell with the hero. */
-body:has(.competition-home) {
-  display: grid;
-}
-
-body:has(.competition-home) > .header-band,
-body:has(.competition-home) > main {
-  grid-area: 1 / 1;
-  min-width: 0;
-}
-
-body:has(.competition-home) > .header-band {
-  align-self: start;
-  z-index: 3;
-  background: transparent;
-}
 .site-header, .site-footer {
   display: flex;
   justify-content: space-between;
@@ -120,7 +117,7 @@ body:has(.competition-home) > .header-band {
   padding-block: 1rem;
 }
 .site-header {
-  width: min(67.5%, calc(100% - 2 * var(--gutter)));
+  width: min(var(--frame-width), calc(100% - 2 * var(--gutter)));
 }
 
 .site-logo {
@@ -181,9 +178,12 @@ nav a {
 /* Hero and application link */
 .field-hero {
   min-height: clamp(36rem, 50vw, 54rem);
-  padding-block: 275px 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding-block: 3.5rem 9rem;
   color: #fff;
-  background-color: #7fbce7;
+  background-color: var(--sky);
   background-image: url('/images/competition/hero-sky.webp');
   background-position: center top;
   background-size: cover;
@@ -198,27 +198,25 @@ nav a {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('/images/competition/hero-sky-light.webp') center top / cover no-repeat;
-  mask-image: linear-gradient(to bottom, #000c 0%, #0009 20%, transparent 37%);
+  background: linear-gradient(var(--sky), transparent 42%);
 }
 
 .field-hero .feature-width {
-  width: min(46.5%, calc(100% - 2 * var(--gutter)));
+  width: min(54rem, calc(100% - 2 * var(--gutter)));
 }
 
 .field-hero h1 {
   text-transform: uppercase;
   font-size: clamp(2rem, 3.3vw, 4rem);
   line-height: 1.03;
-  text-shadow: 0 1px 5px #163c55b3;
-}
-
-.hero-title-name {
-  white-space: nowrap;
+  text-shadow: 0 2px 6px #163c55, 0 0 16px #163c55d9;
 }
 
 .field-label {
-  color: #111;
+  color: var(--ink);
+  width: fit-content;
+  padding: .2em .5em;
+  background: var(--sky);
   font-size: var(--hero-ui-font-size);
   text-transform: uppercase;
   margin-block: 0 .45rem;
@@ -263,16 +261,20 @@ nav a {
   box-shadow: 0 0 0 9px #142f49;
 }
 
+.application-label {
+  min-width: 0;
+}
+
 .application-arrow {
   font: 1.35rem / 1 Arial, sans-serif;
 }
 
-/* Place wheat above the headline and below the application link. */
+/* Keep the decorative wheat behind the hero content. */
 .field-hero::before {
   content: '';
   position: absolute;
   inset: 64% 0 0;
-  z-index: 1;
+  z-index: -1;
   pointer-events: none;
   background: url('/images/competition/hero-wheat.webp') center top / cover no-repeat;
 }
@@ -413,29 +415,18 @@ nav a {
 
 .jury-placeholder-card {
   display: grid;
-  grid-template-rows: 1fr auto auto;
   border: 1px solid #8a8689;
   border-radius: .4rem;
   background: var(--paper);
   overflow: hidden;
 }
-.jury-placeholder-copy {
-  margin: 0;
-  padding: .8rem;
-  font-size: .82rem;
-}
 
-.jury-placeholder-copy::before {
-  content: '“' / '';
-  display: block;
-  color: var(--gold);
-  font: bold 2.5rem / .8 Georgia, serif;
-}
+/* Larger portrait space: a photo will sit over the yellow circle,
+   as in the organizer profile. */
 .jury-placeholder-portrait {
-  width: 65%;
-  max-width: 9rem;
+  width: min(85%, 12rem);
   aspect-ratio: 1;
-  margin: 0 auto .35rem;
+  margin: 1.25rem auto .5rem;
   border-radius: 50%;
   background: var(--gold);
 }
@@ -449,18 +440,26 @@ nav a {
 .jury-placeholder-caption::before {
   content: '';
   display: block;
-  height: 18px;
+  height: 2px;
   margin: -.55rem -.65rem .55rem;
   background: var(--sky);
-  clip-path: shape(
-    from 0 8px,
-    curve to 50% 8px with 17% -2px / 33% -2px,
-    curve to 100% 8px with 67% 18px / 83% 18px,
-    line to 100% 10px,
-    curve to 50% 10px with 83% 20px / 67% 20px,
-    curve to 0 10px with 33% 0 / 17% 0,
-    close
-  );
+}
+
+/* shape() is only parsed where supported; elsewhere the 2px rule above
+   renders as a plain divider line instead of a broken wave. */
+@supports (clip-path: shape(from 0 8px, line to 100% 8px)) {
+  .jury-placeholder-caption::before {
+    height: 18px;
+    clip-path: shape(
+      from 0 8px,
+      curve to 50% 8px with 17% -2px / 33% -2px,
+      curve to 100% 8px with 67% 18px / 83% 18px,
+      line to 100% 10px,
+      curve to 50% 10px with 83% 20px / 67% 20px,
+      curve to 0 10px with 33% 0 / 17% 0,
+      close
+    );
+  }
 }
 .jury-placeholder-caption span {
   display: block;
@@ -506,36 +505,8 @@ nav a {
   background: var(--sky);
 }
 
-.winners-preview {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: .75rem;
-  margin-block: 1.25rem;
-  padding: 0;
-  list-style: none;
-}
-.winners-preview li {
-  background: var(--paper);
-  padding: 1rem;
-}
-
-.winners-preview p {
-  margin: 0 0 .4rem;
-  color: var(--blue-text);
-  font-size: .8rem;
-}
-
-.winners-preview h3 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-/* Participation details and countdown */
+/* Participation details */
 .competition-details {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem 2rem;
   padding-block: 3rem;
 }
 
@@ -543,42 +514,199 @@ nav a {
   max-width: 42ch;
 }
 
-.countdown p {
-  margin-block: 0 .5rem;
-  font-size: .9rem;
+.content-width {
+  width: min(var(--frame-width), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
 }
 
-.countdown-values {
+.section-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem 1rem;
+  gap: .5rem;
+  margin-block: 1.25rem 2rem;
 }
 
-.countdown-values span {
-  white-space: nowrap;
+.section-nav a {
+  padding: .5rem 1rem;
+  color: var(--blue-text);
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  background: var(--paper);
+  font-size: 1rem;
+  text-decoration: none;
 }
 
-.countdown-values strong {
+.section-nav a:hover {
+  color: var(--paper);
+  background: var(--blue-text);
+}
+
+/* Highlight the pill for the category shown via :target.
+   Separate rule: one unparseable selector would invalidate the whole list. */
+.recipe-catalog:has(#regions:target) a[href="#regions"],
+.recipe-catalog:has(#meat:target) a[href="#meat"],
+.recipe-catalog:has(#fruit:target) a[href="#fruit"],
+.recipe-catalog:has(#quick:target) a[href="#quick"] {
+  color: var(--paper);
+  background: var(--blue-text);
+}
+
+.page-section {
+  margin-block-start: 2.5rem;
+  scroll-margin-block-start: 1rem;
+}
+
+.recipe-category {
+  display: none;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-inline-start: .25rem solid var(--sky);
+  background: var(--sky-tint);
+}
+
+.recipe-category:target {
+  display: block;
+}
+
+.recipe-catalog:has(.recipe-category:target) .recipe-empty {
+  display: none;
+}
+
+.competition-timeline,
+.partners-band {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.competition-timeline {
+  background: var(--sky-tint);
+}
+
+.timeline-milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-milestones li {
+  position: relative;
+  min-width: 0;
+  padding: 1rem clamp(1rem, 3vw, 2rem) 1rem 0;
+  border-top: 2px solid var(--blue-text);
+}
+
+.timeline-milestones li::before {
+  position: absolute;
+  top: -.5rem;
+  left: 0;
+  width: .875rem;
+  aspect-ratio: 1;
+  background: var(--gold);
+  border: 2px solid var(--blue-text);
+  border-radius: 50%;
+  content: '';
+}
+
+.timeline-milestones time,
+.timeline-milestones dd {
+  color: var(--blue-text);
+  font: 600 clamp(2rem, 6vw, 4.5rem) / 1 'e-Ukraine Head', Arial, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
+.timeline-milestones h3 {
+  margin: .75rem 0 .35rem;
+}
+
+.timeline-milestones p {
+  margin: 0;
+}
+
+.timeline-milestones dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+.timeline-milestones dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .5rem;
+}
+
+.timeline-milestones dd {
+  margin: 0;
+}
+
+.partner-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1px;
+  padding: 1px;
+  margin: 1.5rem 0 0;
+  background: var(--sky);
+  list-style: none;
+}
+
+.partner-logos li {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  padding: .85rem;
+  background: #fff;
+}
+
+.partner-logos img {
+  width: auto;
+  max-width: min(100%, 11.5rem);
+  max-height: 4.5rem;
+  object-fit: contain;
+}
+
+/* Linked logos: a padded target with a visible hover state. */
+.partner-logos a {
+  display: grid;
+  place-items: center;
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: .5rem;
+}
+
+.partner-logos a:hover img {
+  opacity: .8;
+}
+
+.winner-media {
+  margin: 1.25rem 0 .5rem;
+}
+
+.winner-media-space {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 8rem;
+  aspect-ratio: 3 / 1;
+  background: var(--sky-tint);
+  border: 1px solid var(--blue-text);
+  border-radius: .25rem;
+}
+
+.winner-media-space::before {
+  width: clamp(2.75rem, 8vw, 5rem);
+  aspect-ratio: 1;
+  background: url('/images/competition/pie-mark.webp') center / contain no-repeat;
+  content: '';
+}
+
+.winner-media figcaption {
+  margin-block-start: .65rem;
+}
+
 /* Responsive layout */
-@media (max-width: 1024px) {
-  .site-header {
-    width: calc(100% - 2 * var(--gutter));
-  }
-}
-
-@media (max-width: 850px) {
-  .field-hero .feature-width {
-    width: calc(100% - 2 * var(--gutter));
-  }
-}
-
 @media (orientation: landscape) and (740px <= width <= 1024px) and (max-height: 500px) {
   .field-hero {
     min-height: 100svh;
-    padding-block: 6.5rem 2rem;
+    padding-block: 2rem 5rem;
   }
 
   .field-hero::before {
@@ -606,29 +734,42 @@ nav a {
     padding-block: .65rem .4rem;
   }
 
+  /* Centered rows: an odd number of logos leaves no empty grid cell. */
+  .partner-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .partner-logos li {
+    flex: 0 1 min(100%, 10rem);
+  }
+
   .site-header nav {
     flex-basis: 100%;
   }
 
   .site-header nav ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
     row-gap: 0;
   }
 
   .site-header nav a {
     width: 100%;
+    display: block;
+    align-content: center;
     font-size: clamp(1rem, 5vw, var(--hero-ui-font-size));
   }
 
   .field-hero {
     min-height: 34rem;
-    padding-block: 13rem 3rem;
+    padding-block: 2rem 12rem;
     background-image: linear-gradient(
       to bottom,
       transparent 0,
-      transparent 9rem,
-      #152c3db3 12rem,
+      #152c3d80 0,
+      #152c3db3 4rem,
       #152c3da8 100%
     ), url('/images/competition/hero-sky.webp');
   }
@@ -637,11 +778,6 @@ nav a {
   }
   .field-hero h1 {
     font-size: clamp(1.35rem, 6.7vw, 2.45rem);
-  }
-
-  .field-label {
-    color: #fff;
-    font-size: 1.0625rem;
   }
 
   .competition-intro {
@@ -675,17 +811,5 @@ nav a {
   .nomination-list li {
     flex-basis: 100%;
     min-height: 3rem;
-  }
-
-  .winners-preview {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .jury-placeholder-portrait {
-    max-width: 5rem;
-  }
-
-  .competition-details {
-    display: grid;
   }
 }

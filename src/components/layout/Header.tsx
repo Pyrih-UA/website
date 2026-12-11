@@ -3,10 +3,10 @@ import Link from 'next/link';
 
 const pages = [
   ['Про конкурс', '/about'],
-  ['Номінації', '/nominations'],
   ['Рецепти', '/recipes'],
-  ['Журі', '/jury'],
-  ['Спонсори', '/sponsors'],
+  ['Переможці', '/winners'],
+  ['Партнери', '/partners'],
+  ['Про нас', '/about-us'],
 ] as const;
 
 export function Header() {

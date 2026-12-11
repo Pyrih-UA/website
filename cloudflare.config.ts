@@ -5,16 +5,20 @@ const config = {
     workersDev: true,
     previewUrls: false,
     observability: {
+      // Query strings are removed from logged/traced request URLs.
+      redactQueryString: true,
       logs: {
         enabled: true,
         headSamplingRate: 1,
         invocationLogs: true,
-        persist: true,
+        // Data minimization: keep live tailing but do not store request
+        // logs; the static site has no server logic to debug from history.
+        persist: false,
       },
       traces: {
         enabled: false,
         headSamplingRate: 1,
-        persist: true,
+        persist: false,
       },
     },
     assets: {
